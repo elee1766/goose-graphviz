@@ -1,0 +1,69 @@
+digraph Architecture {
+    rankdir=TB;
+    compound=true;
+    label="goose-graphviz Pipeline Architecture";
+    labelloc=t;
+    fontsize=16;
+    fontname="Sans";
+    bgcolor="#ffffff";
+    node [fontname="Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#f1f5f9", color="#334155"];
+    edge [fontname="Sans", fontsize=10, color="#475569"];
+
+    subgraph cluster_frontend {
+        label="Frontend & IR";
+        style="rounded,filled";
+        fillcolor="#eff6ff";
+        color="#3b82f6";
+        fontcolor="#1e3a8a";
+
+        dot_src [label="DOT Source\n(.gv)", shape=note, fillcolor="#dbeafe"];
+        parser  [label="LALR(1) Parser\n(316/316 spec)"];
+        lower   [label="AST Lowering\n& Attr Cascade"];
+        ir_tbl  [shape=plaintext, label=<
+            <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0">
+                <TR><TD COLSPAN="2" BGCOLOR="#1e40af"><FONT COLOR="white"><B>Graph IR (Flat Arenas)</B></FONT></TD></TR>
+                <TR><TD PORT="nodes" ALIGN="LEFT" BGCOLOR="#ffffff">nodes</TD><TD BGCOLOR="#ffffff">Node[&gt;..]</TD></TR>
+                <TR><TD PORT="edges" ALIGN="LEFT" BGCOLOR="#f8fafc">edges</TD><TD BGCOLOR="#f8fafc">Edge[&gt;..]</TD></TR>
+                <TR><TD PORT="cells" ALIGN="LEFT" BGCOLOR="#ffffff">cells</TD><TD BGCOLOR="#ffffff">LabelCell[&gt;..]</TD></TR>
+            </TABLE>
+        >];
+
+        dot_src -> parser -> lower -> ir_tbl:nodes;
+    }
+
+    subgraph cluster_engines {
+        label="Layout Engines";
+        style="rounded,filled";
+        fillcolor="#f0fdf4";
+        color="#16a34a";
+        fontcolor="#14532d";
+
+        eng_dot   [label="dot\nSugiyama + BK", fillcolor="#dcfce7"];
+        eng_neato [label="neato\nStress (par for)", fillcolor="#dcfce7"];
+        eng_sfdp  [label="sfdp\nBarnes-Hut (par for)", fillcolor="#dcfce7"];
+        eng_rad   [label="twopi / circo\nRadial & Ring", fillcolor="#dcfce7"];
+    }
+
+    subgraph cluster_render {
+        label="Render Backends";
+        style="rounded,filled";
+        fillcolor="#fefce8";
+        color="#ca8a04";
+        fontcolor="#713f12";
+
+        out_svg   [label="Pure-Goose SVG\n(zero C deps)", fillcolor="#fef9c3"];
+        out_cairo [label="Cairo + Pango\nPNG & PDF", shape=cylinder, fillcolor="#fef08a"];
+        out_plain [label="plain & JSON", fillcolor="#fef9c3"];
+    }
+
+    ir_tbl:edges -> eng_dot [label="hierarchical"];
+    ir_tbl:edges -> eng_neato [label="spring"];
+    ir_tbl:edges -> eng_sfdp [label="large"];
+    ir_tbl:edges -> eng_rad [label="radial"];
+
+    eng_dot -> out_svg;
+    eng_dot -> out_cairo;
+    eng_neato -> out_svg;
+    eng_sfdp -> out_cairo;
+    eng_rad -> out_plain;
+}

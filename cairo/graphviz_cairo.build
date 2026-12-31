@@ -1,0 +1,14 @@
+// Optional Pango + Cairo native subpackage build sidecar.
+c_sources = ["pango_cairo.c"];
+c_include_linux = [
+    "/usr/include/pango-1.0",
+    "/usr/include/cairo",
+    "/usr/include/glib-2.0",
+    "/usr/lib/x86_64-linux-gnu/glib-2.0/include",
+    "/usr/include/harfbuzz",
+    "/usr/include/freetype2",
+    "/usr/include/libpng16",
+    "/usr/include/pixman-1",
+];
+c_libs_linux = ["pangocairo-1.0", "pango-1.0", "gobject-2.0", "glib-2.0", "cairo"];
+main_thread_only = true;

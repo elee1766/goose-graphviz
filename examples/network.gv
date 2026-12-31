@@ -1,0 +1,20 @@
+graph MeshNetwork {
+    label="Distributed Cluster Topology";
+    labelloc=t;
+    fontsize=15;
+    node [fontname="Sans", fontsize=11, shape=ellipse, style=filled, fillcolor="#e0f2fe", color="#0369a1"];
+    edge [color="#64748b", penwidth=1.4];
+
+    core1 [label="Core-1", shape=hexagon, fillcolor="#fef08a", color="#b45309"];
+    core2 [label="Core-2", shape=hexagon, fillcolor="#fef08a", color="#b45309"];
+    core3 [label="Core-3", shape=hexagon, fillcolor="#fef08a", color="#b45309"];
+
+    core1 -- core2; core2 -- core3; core3 -- core1;
+
+    edge1 -- core1; edge2 -- core1; edge3 -- core1;
+    edge4 -- core2; edge5 -- core2; edge6 -- core2;
+    edge7 -- core3; edge8 -- core3; edge9 -- core3;
+
+    edge1 -- edge2; edge4 -- edge5; edge7 -- edge8;
+    edge3 -- edge4; edge6 -- edge7; edge9 -- edge1;
+}

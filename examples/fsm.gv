@@ -1,0 +1,28 @@
+digraph FSM {
+    rankdir=LR;
+    label="TCP Connection State Machine";
+    labelloc=t;
+    fontsize=15;
+    node [fontname="Sans", fontsize=11, style=filled, fillcolor="#f8fafc", color="#334155"];
+    edge [fontname="Sans", fontsize=10, color="#475569"];
+
+    start [shape=point, width=0.18];
+    CLOSED      [shape=doublecircle, fillcolor="#fee2e2", color="#dc2626"];
+    LISTEN      [shape=ellipse, fillcolor="#e0f2fe", color="#0284c7"];
+    SYN_RCVD    [shape=ellipse, fillcolor="#fef3c7", color="#d97706"];
+    SYN_SENT    [shape=ellipse, fillcolor="#fef3c7", color="#d97706"];
+    ESTABLISHED [shape=doublecircle, fillcolor="#dcfce7", color="#16a34a"];
+    FIN_WAIT    [shape=ellipse, fillcolor="#f3e8ff", color="#9333ea"];
+    TIME_WAIT   [shape=ellipse, fillcolor="#f1f5f9", color="#475569"];
+
+    start -> CLOSED;
+    CLOSED -> LISTEN [label="passive open"];
+    CLOSED -> SYN_SENT [label="active open"];
+    LISTEN -> SYN_RCVD [label="SYN / SYN+ACK"];
+    SYN_SENT -> ESTABLISHED [label="SYN+ACK / ACK"];
+    SYN_RCVD -> ESTABLISHED [label="ACK"];
+    ESTABLISHED -> ESTABLISHED [label="DATA / ACK"];
+    ESTABLISHED -> FIN_WAIT [label="close / FIN"];
+    FIN_WAIT -> TIME_WAIT [label="FIN / ACK"];
+    TIME_WAIT -> CLOSED [label="2MSL timeout", style=dashed];
+}

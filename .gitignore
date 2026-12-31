@@ -1,0 +1,6 @@
+cmd/goose_dot
+tests/test_graphviz
+tests/test_cairo
+*.png
+*.pdf
+*.svg
