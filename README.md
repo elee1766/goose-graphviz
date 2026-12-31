@@ -2,7 +2,7 @@
 
 A fast, idiomatic [Goose](https://aardappel.github.io/goose/) Graphviz DOT layout and rendering engine with broad Graphviz parity:
 
-- **Full DOT Parser**: Verified LALR(1) DOT parser (`316/316` upstream `graphviz/graphviz` `.gv` corpus files, generated with `gooseyacc`), supporting subgraphs, clusters, `strict` graphs, chained & cartesian subgraph edges, HTML `<TABLE>` labels, Record/Mrecord labels, ports & compass points, and scoped default attribute stacks.
+- **Full DOT Parser**: Self-contained LALR(1) DOT grammar ([grammar/dot.y](grammar/dot.y), `0 S/R, 0 R/R` conflicts, `316/316` upstream `graphviz/graphviz` `.gv` corpus files), compiled in-repo via [gooseyacc](https://github.com/elee1766/gooseyacc) (`./scripts/gen_parser.sh` -> `src/dot_parser.goose`), supporting subgraphs, clusters, `strict` graphs, chained & cartesian subgraph edges, HTML `<TABLE>` labels, Record/Mrecord labels, ports & compass points, and scoped default attribute stacks.
 - **5 Layout Engines**:
   - `dot` — Full Sugiyama hierarchical layout: DFS cycle breaking, `rank=same`/`min`/`max`/`source`/`sink` constraints, optimal rank tightening, dummy-node insertion, cluster-aware weighted-median + adjacent-transpose crossing minimization, Brandes–Köpf X-coordinate assignment, `rankdir` (`TB`/`BT`/`LR`/`RL`), cubic Bézier / polyline / ortho splines, `lhead`/`ltail` compound cluster clipping, self-loops, and parallel multi-edge fanout.
   - `neato` — Gansner–Koren–North Stress Majorization parallelized across CPU cores with Goose `par for` + overlap removal.

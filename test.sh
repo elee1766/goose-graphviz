@@ -3,6 +3,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 export PATH="/home/a/repo/github.com/aardappel/goose/build:$PATH"
 
+"$ROOT/scripts/gen_parser.sh"
+
 echo "==> Type-checking pure-Goose core library & tests"
 goose check "$ROOT/goose_graphviz.goose"
 goose check "$ROOT/tests/test_graphviz.goose"
