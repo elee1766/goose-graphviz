@@ -209,6 +209,35 @@ root struct Graph {
     bb_h:        f64            = 100.0,
 }
 
+fn reset_graph(g: Graph&) {
+    g.pool.clear();
+    g.name = Span { .. };
+    g.label = Span { .. };
+    g.fontname = Span { .. };
+    g.fontsize = 14.0;
+    g.fontcolor = Color { r: 0.0, g: 0.0, b: 0.0, a: 1.0, valid: true };
+    g.bgcolor = Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0, valid: true };
+    g.label_top = false;
+    g.is_digraph = true;
+    g.is_strict = false;
+    g.compound = false;
+    g.concentrate = false;
+    g.rankdir = RankDir.TB;
+    g.splines = SplineMode.Spline;
+    g.nodesep = 18.0;
+    g.ranksep = 36.0;
+    g.graph_pad = 16.0;
+    g.use_pango = false;
+    g.nodes.clear();
+    g.edges.clear();
+    g.clusters.clear();
+    g.cells.clear();
+    g.pts_x.clear();
+    g.pts_y.clear();
+    g.bb_w = 100.0;
+    g.bb_h = 100.0;
+}
+
 fn pool_put(g: Graph&, s: const u8[:]) -> Span {
     if s.len == 0 { return Span { off: 0, len: 0 }; }
     let off = g.pool.len as! i32;

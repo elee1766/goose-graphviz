@@ -60,6 +60,46 @@ fn main() {
 }
 ```
 
+## C FFI Shared Library (C / C++ / Python / Rust / Go)
+
+Build self-contained shared libraries using Goose's `export fn` + `--shared` mode:
+
+```bash
+# Pure-Goose shared library (~357 KB, links only libc + libm — zero Graphviz/Cairo/Pango deps)
+goose build --shared -o ffi/libgoose_graphviz.so ffi/goose_graphviz_ffi.goose
+
+# Optional Cairo + Pango shared library (adds ggv_layout_pango, ggv_render_png, ggv_render_pdf)
+goose build --shared -o ffi/libgoose_graphviz_cairo.so ffi/goose_graphviz_cairo_ffi.goose
+```
+
+Use from C via [include/goose_graphviz.h](include/goose_graphviz.h):
+
+```c
+#include <stdio.h>
+#include "goose_graphviz.h"
+
+int main(int argc, char **argv) {
+    goose_init(argc, argv);
+
+    int32_t g = ggv_parse(ggv_cstr("digraph { rankdir=LR; a -> b -> c; }"));
+    ggv_layout(g, GGV_ENGINE_DOT);
+
+    int64_t len = 0;
+    const uint8_t *svg = ggv_render_svg(g, &len);
+    fwrite(svg, 1, (size_t)len, stdout);
+
+    ggv_free(g);
+    goose_exit();
+    return 0;
+}
+```
+
+```bash
+cc -O2 -Iinclude ffi/example.c ffi/libgoose_graphviz.so -Wl,-rpath,'$ORIGIN' -o example_c
+./example_c
+python3 ffi/example.py
+```
+
 ## Benchmark vs C Graphviz (`/usr/bin/dot`)
 
 Measured on Linux (median of 5 CLI runs; `--bench` measures in-process parse + layout + SVG serialize excluding process startup and file I/O):

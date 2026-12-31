@@ -1,6 +1,12 @@
 cmd/goose_dot
 tests/test_graphviz
 tests/test_cairo
+ffi/libgoose_graphviz*.so
+ffi/libgoose_graphviz*.dylib
+ffi/*.dll
+ffi/example_c
+ffi/example_cairo_c
+ffi/goose_graphviz*.h
 *.png
 *.pdf
 *.svg
